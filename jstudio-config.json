@@ -1,0 +1,82 @@
+{
+  "project": {
+    "name": "SisTa - Gerenciador de Tarefas",
+    "version": "1.0.0",
+    "description": "Aplicativo móvel para gerenciamento de tarefas otimizado para JStudio",
+    "author": "SisTa Team",
+    "type": "web-app",
+    "category": "productivity"
+  },
+  "app": {
+    "main_file": "index.html",
+    "orientation": "portrait",
+    "fullscreen": false,
+    "keep_screen_on": false,
+    "hardware_acceleration": true,
+    "allow_backup": true
+  },
+  "webview": {
+    "javascript_enabled": true,
+    "dom_storage_enabled": true,
+    "database_enabled": true,
+    "app_cache_enabled": true,
+    "allow_file_access": true,
+    "allow_content_access": true,
+    "allow_universal_access": false,
+    "mixed_content_mode": "compatibility",
+    "cache_mode": "default"
+  },
+  "permissions": [
+    "INTERNET",
+    "ACCESS_NETWORK_STATE",
+    "WRITE_EXTERNAL_STORAGE",
+    "READ_EXTERNAL_STORAGE",
+    "VIBRATE"
+  ],
+  "features": {
+    "offline_support": true,
+    "pwa_support": true,
+    "service_worker": true,
+    "local_storage": true,
+    "responsive_design": true,
+    "touch_gestures": true
+  },
+  "build": {
+    "minify_html": false,
+    "minify_css": false,
+    "minify_js": false,
+    "compress_images": true,
+    "generate_icons": false
+  },
+  "debug": {
+    "console_enabled": true,
+    "remote_debugging": false,
+    "error_reporting": true
+  },
+  "performance": {
+    "preload_resources": [
+      "style.css",
+      "app.js",
+      "iconsista.svg"
+    ],
+    "lazy_load_images": false,
+    "cache_strategy": "cache_first"
+  },
+  "ui": {
+    "status_bar_color": "#cf0437",
+    "navigation_bar_color": "#cf0437",
+    "theme_color": "#cf0437",
+    "background_color": "#ffffff",
+    "display_mode": "standalone"
+  },
+  "startup": {
+    "splash_screen": {
+      "enabled": true,
+      "background_color": "#cf0437",
+      "icon": "icon-192x192.png",
+      "duration": 2000
+    },
+    "auto_hide_splash": true
+  }
+}
+

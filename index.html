@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>SisTa - Gerenciador de Tarefas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#cf0437">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="SisTa">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <img src="iconsista.svg" alt="SisTa" class="app-icon">
+                <div class="header-text">
+                    <h1>SisTa</h1>
+                    <p>Organize sua vida com simplicidade</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="task-input-container">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Adicione uma nova tarefa..." autofocus>
+                <select id="prioritySelect">
+                    <option value="low">🟢 Baixa</option>
+                    <option value="medium" selected>🟡 Média</option>
+                    <option value="high">🔴 Alta</option>
+                </select>
+                <button id="addTaskBtn" class="add-btn">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">
+                <i class="fas fa-list"></i>
+                <span>Todas</span>
+            </button>
+            <button class="filter-btn" data-filter="pending">
+                <i class="fas fa-clock"></i>
+                <span>Pendentes</span>
+            </button>
+            <button class="filter-btn" data-filter="completed">
+                <i class="fas fa-check"></i>
+                <span>Concluídas</span>
+            </button>
+        </div>
+
+        <div class="stats-container">
+            <div class="stats-card">
+                <div class="stats-icon">
+                    <i class="fas fa-tasks"></i>
+                </div>
+                <div class="stats-info">
+                    <span class="stats-number" id="totalTasks">0</span>
+                    <span class="stats-label">Total</span>
+                </div>
+            </div>
+            <div class="stats-card">
+                <div class="stats-icon pending">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stats-info">
+                    <span class="stats-number" id="pendingTasks">0</span>
+                    <span class="stats-label">Pendentes</span>
+                </div>
+            </div>
+            <div class="stats-card">
+                <div class="stats-icon completed">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stats-info">
+                    <span class="stats-number" id="completedTasks">0</span>
+                    <span class="stats-label">Concluídas</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="task-list-container">
+            <ul id="taskList">
+                <!-- Tarefas serão carregadas aqui -->
+            </ul>
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <h3>Nada por aqui ainda!</h3>
+                <p>Adicione sua primeira tarefa para começar a organizar sua vida</p>
+            </div>
+        </div>
+
+        <!-- Modal de Edição -->
+        <div class="modal" id="editModal">
+            <div class="modal-backdrop"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Editar Tarefa</h2>
+                    <button class="close-btn" id="closeModalBtn">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="editTaskInput">Descrição da tarefa</label>
+                        <input type="text" id="editTaskInput" placeholder="Digite a descrição da tarefa">
+                    </div>
+                    <div class="form-group">
+                        <label for="editPrioritySelect">Prioridade</label>
+                        <select id="editPrioritySelect">
+                            <option value="low">🟢 Baixa Prioridade</option>
+                            <option value="medium">🟡 Média Prioridade</option>
+                            <option value="high">🔴 Alta Prioridade</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn secondary" id="cancelEditBtn">
+                        <i class="fas fa-times"></i>
+                        Cancelar
+                    </button>
+                    <button class="btn primary" id="saveEditBtn">
+                        <i class="fas fa-save"></i>
+                        Salvar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Action Button para adicionar tarefa -->
+        <button class="fab" id="fabAddTask">
+            <i class="fas fa-plus"></i>
+        </button>
+    </div>
+
+    <!-- Toast para notificações -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
